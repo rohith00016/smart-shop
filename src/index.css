@@ -1,0 +1,219 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Food Delivery App Design System - Warm, Accessible, Elder-Friendly */
+
+@layer base {
+  :root {
+    /* Premium Modern Color Palette - Indigo & Slate */
+    --background: 210 20% 98%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    /* Premium Indigo */
+    --primary: 238 83% 66%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Modern Teal for success/secondary */
+    --secondary: 174 84% 41%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Soft Slate for muted elements */
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    /* Royal Purple for accent */
+    --accent: 262 83% 58%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Alert / Warning */
+    --warning: 38 92% 50%;
+    --warning-foreground: 222 47% 11%;
+
+    /* Success Emerald */
+    --success: 142 70% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 238 83% 66%;
+
+    --radius: 1.5rem;
+
+    /* Refined Premium Shadows */
+    --shadow-soft: 0 2px 15px -3px rgba(0, 0, 0, 0.07), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    --shadow-elevated: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+
+    /* Luxury Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(238 83% 66%), hsl(262 83% 58%));
+    --gradient-secondary: linear-gradient(135deg, hsl(174 84% 41%), hsl(142 70% 45%));
+    --gradient-soft: linear-gradient(180deg, hsl(210 20% 98%), hsl(210 40% 96%));
+    --gradient-hero: linear-gradient(135deg, hsl(238 83% 66%) 0%, hsl(262 83% 58%) 100%);
+  }
+
+  .dark {
+    --background: 20 15% 10%;
+    --foreground: 30 20% 95%;
+
+    --card: 20 15% 14%;
+    --card-foreground: 30 20% 95%;
+
+    --popover: 20 15% 14%;
+    --popover-foreground: 30 20% 95%;
+
+    --primary: 16 85% 58%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 142 50% 40%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 20 15% 20%;
+    --muted-foreground: 30 15% 65%;
+
+    --accent: 180 40% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --warning: 45 95% 50%;
+    --warning-foreground: 20 20% 10%;
+
+    --success: 142 70% 40%;
+    --success-foreground: 0 0% 100%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 20 15% 22%;
+    --input: 20 15% 22%;
+    --ring: 16 85% 58%;
+
+    --sidebar-background: 20 15% 12%;
+    --sidebar-foreground: 30 20% 95%;
+    --sidebar-primary: 16 85% 58%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 20 15% 18%;
+    --sidebar-accent-foreground: 30 20% 95%;
+    --sidebar-border: 20 15% 22%;
+    --sidebar-ring: 16 85% 58%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  /* Accessibility: larger tap targets */
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    min-height: 44px;
+  }
+}
+
+@layer components {
+
+  /* Elder-friendly large button */
+  .btn-large {
+    @apply min-h-[56px] text-lg font-semibold px-8 rounded-2xl;
+  }
+
+  /* Card with soft shadow */
+  .card-elevated {
+    @apply bg-card rounded-2xl;
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Gradient backgrounds */
+  .bg-gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .bg-gradient-secondary {
+    background: var(--gradient-secondary);
+  }
+
+  .bg-gradient-warm {
+    background: var(--gradient-warm);
+  }
+
+  .bg-gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  /* Smooth page transitions */
+  .page-transition {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  /* Status badge styles */
+  .badge-budget {
+    @apply bg-warning/20 text-warning-foreground px-3 py-1 rounded-full text-sm font-medium;
+  }
+
+  .badge-homemade {
+    @apply bg-secondary/20 text-secondary px-3 py-1 rounded-full text-sm font-medium;
+  }
+
+  /* Quick action card */
+  .action-card {
+    @apply bg-card rounded-[28px] p-4 flex flex-col items-center justify-center gap-2 transition-all duration-200 active:scale-95 border border-slate-50;
+    box-shadow: var(--shadow-card);
+  }
+
+  .action-card:hover {
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Bottom nav item */
+  .nav-item {
+    @apply flex flex-col items-center justify-center gap-1 py-2 px-4 rounded-2xl transition-colors;
+  }
+
+  .nav-item-active {
+    @apply bg-primary/10 text-primary;
+  }
+}
+
+@layer utilities {
+
+  /* Hide scrollbar but keep functionality */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Safe area padding for mobile */
+  .safe-bottom {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+
+  .safe-top {
+    padding-top: max(1rem, env(safe-area-inset-top));
+  }
+}
